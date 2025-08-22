@@ -1,0 +1,42 @@
+.chat-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  width: 50px;
+  height: 50px;
+}
+
+.chat-window {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 320px;
+  max-height: 400px;
+  display: flex;
+  flex-direction: column;
+  background: black;
+  z-index: 9999;
+}
+
+.chat-body {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 300px;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 12px;
+  max-width: 80%;
+}
+
+.chat-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99999;
+}

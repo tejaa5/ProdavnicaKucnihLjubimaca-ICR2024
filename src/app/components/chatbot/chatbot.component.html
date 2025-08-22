@@ -1,0 +1,27 @@
+
+<button class="btn btn-danger rounded-circle chat-toggle" (click)="toggleChat()">
+ <mat-icon>chat_bubble_outline</mat-icon>
+</button>
+
+
+<div *ngIf="isOpen" class="chat-window shadow-lg border rounded">
+  <div class="chat-header bg-danger text-white d-flex justify-content-between align-items-center p-2">
+    <span>Chatbot</span>
+    <button class="btn-close btn-close-white" (click)="toggleChat()"></button>
+  </div>
+
+  <div class="chat-body p-2" #chatBody>
+    <div *ngFor="let message of messages" [ngClass]="{'text-end': message.sender === 'user'}">
+      <div class="badge bg-secondary text-wrap" *ngIf="message.sender === 'bot'">{{message.text}}</div>
+      <div class="badge btn-danger text-wrap" *ngIf="message.sender === 'user'">{{message.text}}</div>
+    </div>
+  </div>
+
+  <div class="chat-footer p-2 border-top">
+    <div class="input-group">
+      <input type="text" class="form-control" placeholder="Unesite pitanje..." [(ngModel)]="userInput" (keydown.enter)="sendMessage()">
+      <button class="btn btn-danger" (click)="sendMessage()"><mat-icon>send</mat-icon></button>
+    </div>
+  </div>
+</div>
+
